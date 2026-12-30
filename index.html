@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>超级扑克</title>
+  </head>
+  <body>
+    <canvas id="felt" aria-hidden="true"></canvas>
+    <main>
+      <div id="waiting">正在连接牌桌…</div>
+      <section hidden id="lobby">
+        <div class="tools">
+          <button id="showRules" aria-haspopup="dialog">规则</button>
+          <button id="showSettings" aria-haspopup="dialog">设置</button>
+        </div>
+        <div id="seats">
+          <div class="centerMark">
+            <div class="fan" aria-hidden="true"><i>♣</i><i>♥</i><i>♠</i></div>
+            <strong id="lobbyMode"></strong>
+            <span id="occupancy"></span>
+          </div>
+        </div>
+        <div id="lobbyInfo" role="status"></div>
+        <footer>
+          <button id="ready">准备</button>
+          <button class="gold" id="start">开始游戏</button>
+        </footer>
+        <dialog id="menu" aria-labelledby="menuTitle">
+          <div class="menuHead">
+            <h2 id="menuTitle"></h2>
+            <button id="closeMenu" aria-label="关闭">×</button>
+          </div>
+          <div id="settings">
+            <nav id="modes" aria-label="玩法"></nav>
+          </div>
+          <ol id="rules"></ol>
+          <div id="settingNote"></div>
+          <button id="apply" class="gold">切换玩法</button>
+        </dialog>
+      </section>
+      <section hidden id="table">
+        <header>
+          <strong id="mode"></strong><span id="stats"></span
+          ><span id="self"></span>
+        </header>
+        <div id="arena">
+          <div id="players"></div>
+          <article>
+            <div id="bottom"></div>
+            <div id="message" aria-live="polite"></div>
+            <div id="pile"></div>
+            <strong aria-live="polite" id="turn"></strong>
+          </article>
+        </div>
+        <div id="controls">
+          <div hidden id="bids"></div>
+          <div hidden id="play">
+            <button id="pass">不出</button><button id="hint">提示</button
+            ><button id="clear">重选</button>
+            <select hidden id="suit" aria-label="指定花色"></select
+            ><select hidden id="rank" aria-label="指定点数"></select>
+            <button id="send" class="gold">出牌</button
+            ><button id="draw" class="gold">摸牌</button>
+          </div>
+        </div>
+        <div id="hand"></div>
+      </section>
+      <section hidden id="result">
+        <h1 id="title"></h1>
+        <strong id="detail"></strong>
+        <div id="scores"></div>
+        <button class="gold" id="back">返回大厅</button>
+        <p id="waitHost">等待房主返回大厅</p>
+      </section>
+      <output hidden id="notice"></output>
+    </main>
+    <script type="module" src="./game/client.ts"></script>
+  </body>
+</html>

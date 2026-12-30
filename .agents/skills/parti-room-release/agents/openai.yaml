@@ -1,0 +1,4 @@
+interface:
+  display_name: "Parti 房间发布"
+  short_description: "校验房间包、发布版本并维护 GitHub 市场登记"
+  default_prompt: "使用 $parti-room-release 检查这个游戏是否具备发布条件。"

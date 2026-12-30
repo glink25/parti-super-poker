@@ -1,0 +1,4 @@
+interface:
+  display_name: "低多边形美术风格"
+  short_description: "用代码塑造精细的低多边形造型，以光色、材质和构图建立作品气质"
+  default_prompt: "使用 $low-poly-art 为这个场景设计有手工感的低多边形美术，保留现有玩法和交互。"

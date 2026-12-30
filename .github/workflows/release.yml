@@ -1,0 +1,43 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency: parti-release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run package
+      - run: npm run check -- "$TAG"
+      - name: Publish package branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm -f dist/.gitkeep
+          git add -f -- dist
+          tree=$(git write-tree --prefix=dist/)
+          parents=()
+          if git ls-remote --exit-code origin refs/heads/parti-package >/dev/null; then
+            git fetch origin refs/heads/parti-package
+            parents=(-p FETCH_HEAD)
+          fi
+          package=$(git commit-tree "$tree" "${parents[@]}" -m "Package $TAG from $GITHUB_SHA")
+          git push origin "$package:refs/heads/parti-package"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" parti.room.zip dist/parti.room.json --clobber
+          else
+            gh release create "$TAG" parti.room.zip dist/parti.room.json --verify-tag --generate-notes --title "$TAG"
+          fi

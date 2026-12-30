@@ -1,0 +1,4 @@
+interface:
+  display_name: "Parti 房间开发"
+  short_description: "实现多人游戏、Worker 权威规则、房间同步与独立构建"
+  default_prompt: "使用 $parti-room-dev 开发并打包这个 Parti 游戏。"
