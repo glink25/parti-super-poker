@@ -1,0 +1,52 @@
+{
+  "partiVersion": "0.1.0",
+  "protocolVersion": 1,
+  "id": "parti-super-poker",
+  "name": "超级扑克",
+  "version": "1.0.0",
+  "description": "斗地主、干瞪眼和变色龙，支持好友同桌和 AI 补位。",
+  "packageMode": "blob",
+  "entry": {
+    "ui": "index.html",
+    "worker": "room.worker.js"
+  },
+  "room": {
+    "minPlayers": 1,
+    "maxPlayers": 8,
+    "allowSpectators": false
+  },
+  "sync": {
+    "mode": "snapshot"
+  },
+  "permissions": {
+    "network": false,
+    "storage": "session"
+  },
+  "actions": {
+    "selectVariant": {
+      "payload": "{ variantId: VariantId }"
+    },
+    "addBot": {
+      "payload": "{ seat: number }"
+    },
+    "removeBot": {
+      "payload": "{ seat: number }"
+    },
+    "setReady": {
+      "payload": "{ ready: boolean }"
+    },
+    "startGame": {},
+    "playCards": {
+      "payload": "{ cardIds: string[], choice?: { suit?: Suit, rank?: number, score?: number } }"
+    },
+    "pass": {},
+    "drawCard": {},
+    "syncPrivate": {},
+    "returnToLobby": {}
+  },
+  "tags": [
+    "tabletop",
+    "turn-based"
+  ],
+  "cover": "cover.svg"
+}
